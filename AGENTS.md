@@ -126,8 +126,8 @@ text, JSON).
 <!-- tags: ci, hooks, lint -->
 
 - **CI** (`.github/workflows/ci.yml`): on `ubuntu-26.04` with the distribution
-  GTK and libadwaita, `cargo fmt --check` → `cargo clippy --all-targets -D
-  warnings` → `cargo build` → `cargo test` → Meson build and test. The Meson
+  GTK and libadwaita, `cargo fmt --check` → `meson format --check-diff` → `cargo clippy
+  --all-targets -D warnings` → `cargo build` → `cargo test` → Meson build and test. The Meson
   tests also run `desktop-file-validate` and `appstreamcli validate`.
 - **Pre-commit hook**: `ln -s ../../build-aux/pre-commit .git/hooks/pre-commit`
   runs `cargo fmt --check` and formats the code if needed. It does not run
