@@ -4,16 +4,19 @@ desktop_file = i18n.merge_file(
   input: configure_file(
     input: '@0@.desktop.in.in'.format(base_id),
     output: '@BASENAME@',
-    configuration: desktop_conf
+    configuration: desktop_conf,
   ),
   output: '@0@.desktop'.format(app_id),
   install: true,
   install_dir: join_paths(datadir, 'applications'),
   po_dir: '../po',
-  type: 'desktop'
+  type: 'desktop',
 )
 
-desktop_file_validate = find_program('desktop-file-validate', required: false)
+desktop_file_validate = find_program(
+  'desktop-file-validate',
+  required: false,
+)
 if desktop_file_validate.found()
   test(
     'validate-desktop',
@@ -29,44 +32,49 @@ metainfo_file = i18n.merge_file(
   input: configure_file(
     input: '@0@.metainfo.xml.in.in'.format(base_id),
     output: '@BASENAME@',
-    configuration: metainfo_conf
+    configuration: metainfo_conf,
   ),
   output: '@0@.metainfo.xml'.format(app_id),
   install: true,
   install_dir: join_paths(datadir, 'metainfo'),
-  po_dir: '../po'
+  po_dir: '../po',
 )
 
-appstreamcli = find_program('appstreamcli', required: false)
+appstreamcli = find_program(
+  'appstreamcli',
+  required: false,
+)
 if appstreamcli.found()
   test(
     'validate-metainfo',
     appstreamcli,
     args: ['validate', '--no-net', metainfo_file.full_path()],
-    depends: metainfo_file ,
+    depends: metainfo_file,
   )
 endif
 
 schema_file = '@0@.gschema.xml'.format(base_id)
 if profile == 'Devel'
-  gnome.compile_schemas(depend_files: schema_file)
+  gnome.compile_schemas(
+    depend_files: schema_file,
+  )
 endif
 install_data(
   schema_file,
-  install_dir: join_paths(datadir, 'glib-2.0', 'schemas')
+  install_dir: join_paths(datadir, 'glib-2.0', 'schemas'),
 )
 
 
 icondir = join_paths(datadir, 'icons', 'hicolor')
 install_data(
   'application-icons/hicolor/scalable/@0@.svg'.format(app_id),
-  install_dir: join_paths(icondir, 'scalable', 'apps')
+  install_dir: join_paths(icondir, 'scalable', 'apps'),
 )
 
 install_data(
   'application-icons/hicolor/symbolic/@0@-symbolic.svg'.format(base_id),
   install_dir: join_paths(icondir, 'symbolic', 'apps'),
-  rename: '@0@-symbolic.svg'.format(app_id)
+  rename: '@0@-symbolic.svg'.format(app_id),
 )
 
 # Make D-Bus activatable
@@ -79,5 +87,5 @@ configure_file(
   output: '@0@.service'.format(app_id),
   install: true,
   install_dir: join_paths(prefix, datadir, 'dbus-1', 'services'),
-  configuration: service_conf
+  configuration: service_conf,
 )

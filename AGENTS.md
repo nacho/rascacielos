@@ -142,6 +142,8 @@ text, JSON).
 - Development: `glib-compile-schemas data/ && GSETTINGS_SCHEMA_DIR=data cargo run`
   (inside the GNOME 51 SDK)
 - Production: `meson setup builddir && meson compile -C builddir`
+- Format the Meson files with `meson format -i -c meson.format meson.build po/meson.build data/meson.build`
+  (2 spaces, one argument per line)
 - Flatpak: `flatpak-builder --user --install --force-clean _build-flatpak build-aux/io.github.nacho.rascacielos.Devel.json`
 - Tests that need a display (UI smoke test, PDF printing), from a desktop
   session: `GSETTINGS_BACKEND=memory cargo test -- --ignored --test-threads=1`

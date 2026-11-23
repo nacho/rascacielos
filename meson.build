@@ -3,17 +3,17 @@ project(
   'rust',
   license: 'GPL-3.0-or-later',
   meson_version: '>= 1.4',
-  version: '0.1.0'
+  version: '0.1.0',
 )
 
 gnome = import('gnome')
 i18n = import('i18n')
 
-datadir     = get_option('datadir')
-localedir   = get_option('localedir')
-prefix      = get_option('prefix')
-bindir      = get_option('bindir')
-profile     = get_option('profile')
+datadir = get_option('datadir')
+localedir = get_option('localedir')
+prefix = get_option('prefix')
+bindir = get_option('bindir')
+profile = get_option('profile')
 
 base_id = 'io.github.nacho.rascacielos'
 app_id = base_id
@@ -21,9 +21,18 @@ if profile == 'Devel'
   app_id += '.' + profile
 endif
 
-dependency('gio-2.0', version: '>= 2.80.0')
-dependency('gtk4', version: '>= 4.22')
-dependency('libadwaita-1', version: '>= 1.9')
+dependency(
+  'gio-2.0',
+  version: '>= 2.80.0',
+)
+dependency(
+  'gtk4',
+  version: '>= 4.22',
+)
+dependency(
+  'libadwaita-1',
+  version: '>= 1.9',
+)
 cargo = find_program('cargo')
 
 gettext_package = meson.project_name()
@@ -53,10 +62,13 @@ cargo_build = custom_target(
   install_dir: bindir,
   env: cargo_env,
   command: [
-    'sh', '-c',
+    'sh',
+    '-c',
     '"$0" build "$@" && cp "@0@" "@OUTPUT@"'.format(
-      meson.project_build_root() / 'target' / rust_target / meson.project_name()),
-    cargo, cargo_options,
+      meson.project_build_root() / 'target' / rust_target / meson.project_name(),
+    ),
+    cargo,
+    cargo_options,
   ],
 )
 
