@@ -59,6 +59,19 @@
     <display_length compare="ge">360</display_length>
   </requires>
   <releases>
+    <release version="1.0.0" date="2026-12-10">
+      <description>
+        <p>Improved</p>
+        <ul>
+          <li>Releases are built with the default optimisation level, which generates puzzles as fast as before</li>
+          <li>Requires GTK 4.22 and libadwaita 1.9</li>
+        </ul>
+        <p>Fixed</p>
+        <ul>
+          <li>Removed the A shortcut, which did nothing</li>
+        </ul>
+      </description>
+    </release>
     <release version="0.1.0" date="2026-11-17">
       <description>
         <p>
