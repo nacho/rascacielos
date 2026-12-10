@@ -1,0 +1,53 @@
+name: rascacielos
+version: '1.0.0'
+summary: Skyscrapers logic puzzle for GNOME
+description: |
+  Fill the grid with buildings so that each row and column holds every
+  height once, and the numbers around the edge match how many buildings can
+  be seen from that side. Play endless puzzles from 4x4 to 7x7 in four
+  difficulties, each with a single solution.
+license: GPL-3.0-or-later
+grade: stable
+confinement: strict
+base: core26
+
+apps:
+  rascacielos:
+    extensions: [gnome]
+    command: usr/bin/rascacielos
+    desktop: usr/share/applications/io.github.nacho.rascacielos.desktop
+    common-id: io.github.nacho.rascacielos
+    plugs:
+      - gsettings
+
+slots:
+  rascacielos:
+    interface: dbus
+    bus: session
+    name: io.github.nacho.rascacielos
+
+parts:
+  rascacielos:
+    source: .
+    plugin: meson
+    meson-parameters:
+      - --prefix=/usr
+      - --buildtype=release
+    build-packages:
+      - curl
+      - libgtk-4-dev
+      - libadwaita-1-dev
+      - gettext
+      - desktop-file-utils
+      - appstream
+    override-pull: |
+      craftctl default
+      curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --default-toolchain stable
+      export PATH="$HOME/.cargo/bin:$PATH"
+      cargo fetch --manifest-path ${CRAFT_PART_SRC}/Cargo.toml
+    override-build: |
+      export PATH="$HOME/.cargo/bin:$PATH"
+      meson setup ${CRAFT_PART_SRC} --prefix=/usr --buildtype=release
+      ninja
+      DESTDIR=${CRAFT_PART_INSTALL} ninja install
+    parse-info: [usr/share/metainfo/io.github.nacho.rascacielos.metainfo.xml]
